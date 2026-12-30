@@ -1,0 +1,42 @@
+name: Breast cancer benchmark validation
+on:
+  push:
+    paths:
+      - 'projects/breast-cancer/**'
+      - '.github/workflows/breast-cancer-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install benchmark dependencies
+        run: python -m pip install numpy==2.2.3 pandas==2.2.3 matplotlib==3.10.1 scikit-learn==1.6.1
+      - name: Execute notebook code and validate metrics
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          import matplotlib.pyplot as plt
+          plt.show = lambda: plt.close('all')
+          path = pathlib.Path("projects/breast-cancer/breast_cancer_leakage_safe.ipynb")
+          notebook = json.loads(path.read_text(encoding="utf-8"))
+          scope = {"__name__": "__main__", "display": print}
+          for i, cell in enumerate(notebook["cells"]):
+              if cell["cell_type"] == "code":
+                  exec(compile("".join(cell["source"]), f"{path}:cell-{i}", "exec"), scope)
+          assert len(scope["results"]) == 24, "All benchmark combinations should complete"
+          assert len(scope["final_metrics"]) == 3
+          assert scope["final_metrics"].between(0, 1).all()
+          print("BENCHMARK_VERIFIED")
+          print(scope["final_metrics"].to_json())
+          PY
