@@ -15,7 +15,7 @@ I am an AI student building practical machine learning experiments and learning 
 | Project | Focus | Status |
 | --- | --- | --- |
 | Pneumonia classification | PyTorch CNNs, group-aware split, evaluation and error analysis | Original Colab results; Kaggle adaptation being validated |
-| Breast cancer classification | Classical ML, dimensionality reduction and evaluation | Review in progress |
+| [Breast cancer classification](projects/breast-cancer/breast_cancer_leakage_safe.ipynb) | 24 classifier / representation combinations, fold-safe preprocessing and held-out evaluation | Refactored source; automated validation pending |
 | FIFA 23 player classification | Decision trees and classification metrics | Review in progress |
 | Customer churn MLOps lab | DVC, experiment tracking, drift and pipelines | Educational project |
 | LLM serving lab | Small language models, Flask, Streamlit and Docker | Local prototype |
