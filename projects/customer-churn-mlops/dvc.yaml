@@ -1,0 +1,36 @@
+stages:
+  generate:
+    cmd: python veri_uret.py --n 2000 --tohum 42
+    deps:
+      - veri_uret.py
+    outs:
+      - data/musteri.csv
+  prepare:
+    cmd: python hazirla.py
+    deps:
+      - hazirla.py
+      - data/musteri.csv
+    params:
+      - hazirla
+    outs:
+      - data/egitim.csv
+      - data/test.csv
+  train:
+    cmd: python egit_pipeline.py
+    deps:
+      - egit_pipeline.py
+      - data/egitim.csv
+    params:
+      - egit
+    outs:
+      - model/model.joblib
+      - model/selection.json
+  evaluate:
+    cmd: python degerlendir.py
+    deps:
+      - degerlendir.py
+      - model/model.joblib
+      - data/test.csv
+    metrics:
+      - metrics.json:
+          cache: false

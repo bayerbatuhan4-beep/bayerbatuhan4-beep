@@ -2,8 +2,7 @@
 <p align="center">Python · Deep Learning · MLOps · Applied AI</p>
 <p align="center">
   <a href="https://www.kaggle.com/batuhanbayer">Kaggle</a> &nbsp;·&nbsp;
-  <a href="https://huggingface.co/btubayer">Hugging Face</a> &nbsp;·&nbsp;
-  <a href="https://github.com/bayerbatuhan4-beep/pratik-asistan">Web project</a>
+  <a href="https://huggingface.co/btubayer">Hugging Face</a>
 </p>
 
 ---
@@ -14,12 +13,12 @@ I am an AI student building practical machine learning experiments and learning 
 
 | Project | Focus | Status |
 | --- | --- | --- |
-| Pneumonia classification | PyTorch CNNs, group-aware split, evaluation and error analysis | Original Colab results; Kaggle adaptation being validated |
+| [Pneumonia classification](projects/pneumonia-cnn/pneumonia_cnn_kaggle.ipynb) | PyTorch CNNs, group-aware split, evaluation and error analysis | Original Colab metrics documented; Kaggle account verification pending |
 | [Breast cancer classification](projects/breast-cancer/breast_cancer_leakage_safe.ipynb) | 24 classifier / representation combinations, fold-safe preprocessing and held-out evaluation | Refactored source; automated validation pending |
-| FIFA 23 player classification | Decision trees and classification metrics | Review in progress |
-| Customer churn MLOps lab | DVC, experiment tracking, drift and pipelines | Educational project |
-| LLM serving lab | Small language models, Flask, Streamlit and Docker | Local prototype |
-| [PratikAsistan](https://github.com/bayerbatuhan4-beep/pratik-asistan) | Responsive web app and frontend development | Public source |
+| [FIFA 23 player classification](projects/fifa23/fifa23_decision_tree.ipynb) | Gini/entropy decision trees, explicit feature allowlist, cross-validation | Refactored source; dataset execution pending |
+| [Customer churn MLOps](projects/customer-churn-mlops) | DVC, training-only model selection, MLflow, synthetic drift | Public source; runtime validation pending |
+| [Gemma 3 local chat](projects/gemma3-local-chat) | Ollama, Gradio, Docker, inference metrics | Two mocked-client unit tests passed; live Space pending |
+| [UK traffic accident severity](projects/uk-traffic/uk_traffic_severity_benchmark.ipynb) | Imbalanced multiclass ML, PCA/LDA, macro F1 | Refactored source; original CSV required |
 
 ## Technical toolkit
 

@@ -1,0 +1,8 @@
+hazirla:
+  test_orani: 0.25
+  tohum: 42
+egit:
+  agac: 100
+  derinlik: 5
+kalite:
+  f1_esik: 0.45
