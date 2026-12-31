@@ -1,0 +1,42 @@
+name: STATS19 collision benchmark validation
+on:
+  push:
+    paths:
+      - 'projects/uk-traffic/**'
+      - '.github/workflows/stats19-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned benchmark libraries
+        run: python -m pip install numpy==2.2.3 pandas==2.2.3 matplotlib==3.10.1 scikit-learn==1.6.1
+      - name: Run notebook on official 2025 DfT collision data
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          import matplotlib.pyplot as plt
+          plt.show = lambda: plt.close('all')
+          notebook = json.loads(pathlib.Path("projects/uk-traffic/uk_traffic_severity_benchmark.ipynb").read_text(encoding="utf-8"))
+          scope = {"__name__": "__main__", "display": print}
+          for i, cell in enumerate(notebook["cells"]):
+              if cell["cell_type"] == "code":
+                  exec(compile("".join(cell["source"]), f"cell-{i}", "exec"), scope)
+          assert len(scope["results"]) == 21, "All 21 combinations must complete"
+          assert len(scope["metrics"]) == 2
+          assert scope["metrics"][["macro_f1","balanced_accuracy","accuracy"]].ge(0).all().all()
+          assert scope["metrics"][["macro_f1","balanced_accuracy","accuracy"]].le(1).all().all()
+          print("STATS19_BENCHMARK_VERIFIED")
+          PY
