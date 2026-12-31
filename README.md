@@ -18,12 +18,13 @@ I am an AI student building practical machine learning experiments and learning 
 | [FIFA 23 player classification](projects/fifa23/fifa23_decision_tree.ipynb) | Gini/entropy decision trees, explicit feature allowlist, cross-validation | [Kaggle notebook](https://www.kaggle.com/code/batuhanbayer/fifa-23-decision-tree-rating-classification); execution outcome and dataset rights not independently verified |
 | [Customer churn MLOps](projects/customer-churn-mlops) | DVC, training-only model selection, MLflow, synthetic drift | [Core pipeline and drift simulation passed CI](https://github.com/bayerbatuhan4-beep/bayerbatuhan4-beep/actions/runs/52857413354) |
 | [Gemma 3 local chat](projects/gemma3-local-chat) | Ollama, Gradio, Docker, inference metrics | Two mocked-client unit tests passed; [public HF showcase](https://huggingface.co/spaces/btubayer/gemma3-local-chat) (static, no hosted inference) |
-| [Great Britain STATS19 collision severity](projects/uk-traffic/uk_traffic_severity_benchmark.ipynb) | Imbalanced multiclass ML, PCA/LDA, macro F1 | Official final 2025 DfT data, OGL v3.0; reproducible benchmark, real-data CI pending |
+| [Great Britain STATS19 collision severity](projects/uk-traffic/uk_traffic_severity_benchmark.ipynb) | Imbalanced multiclass ML, PCA/LDA, macro F1 | [21/21 combinations passed on official 2025 DfT data](https://github.com/bayerbatuhan4-beep/bayerbatuhan4-beep/actions/runs/53048779727); Macro F1 0.364 vs majority 0.283 |
 
 ## Verification and responsible data use
 
 - [Portfolio validation](https://github.com/bayerbatuhan4-beep/bayerbatuhan4-beep/actions/runs/52857413354): Python/notebook syntax, Gemma mocked tests, and synthetic churn pipeline passed.
 - [Breast cancer benchmark](https://github.com/bayerbatuhan4-beep/bayerbatuhan4-beep/actions/runs/52855452522): fresh held-out results (97.37% accuracy, 97.13% macro F1, 99.70% ROC AUC); educational only, not clinical validation.
+- [STATS19 collision severity](https://github.com/bayerbatuhan4-beep/bayerbatuhan4-beep/actions/runs/53048779727): 101,525 eligible official collision records, stratified sample of 10,000, 12 features, 21 candidates validated; selected Random Forest achieved macro F1 0.364 and balanced accuracy 0.365 (accuracy 0.644), compared with majority baseline macro F1 0.283 and accuracy 0.738. This is a retrospective educational benchmark; performance is limited and does not support operational decisions.
 - Raw datasets and model weights are not bundled. Data-source credits and limitations are included in the project notebooks. The FIFA dataset rights remain unverified; no raw game assets are redistributed. The UK Traffic refactor uses the official final 2025 STATS19 collision CSV instead of the unverified coursework CSV. Raw records are not bundled.
 - Do not commit credentials, personal information, raw patient records or private training data. See project-specific limitations before running or sharing results.
 
