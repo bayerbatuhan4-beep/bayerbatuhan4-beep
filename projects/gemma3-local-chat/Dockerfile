@@ -8,7 +8,7 @@ WORKDIR /home/appuser/app
 COPY --chown=appuser:appuser requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY --chown=appuser:appuser . .
-ENV HOME=/home/appuser OLLAMA_HOST=127.0.0.1:11434 OLLAMA_MODELS=/home/appuser/.ollama/models OLLAMA_MODEL=gemma3:1b
+ENV HOME=/home/appuser OLLAMA_HOST=127.0.0.1:11434 OLLAMA_MODELS=/home/appuser/.ollama/models OLLAMA_MODEL=gemma3:1b GRADIO_SERVER_NAME=0.0.0.0
 USER 1000
 EXPOSE 7860
 ENTRYPOINT []

@@ -39,4 +39,4 @@ This generates a separate shifted synthetic population and compares its scores w
 
 ## Result provenance
 
-The original private lab recorded accuracy 0.670, F1 0.567 and ROC AUC 0.716. These are **historical results**, not a new evaluation of this refactor. The public version generates fresh metrics on execution. No metrics are invented or prefilled. Runtime validation of this refactor is pending.
+The original private lab recorded accuracy 0.670, F1 0.567 and ROC AUC 0.716. These are **historical results**, not a new evaluation of this refactor. The public version generates fresh metrics on execution. No metrics are invented or prefilled. The core pipeline, quality-gate reporting and simulated distribution shift passed [GitHub Actions](https://github.com/bayerbatuhan4-beep/bayerbatuhan4-beep/actions/runs/52857413354). Optional DVC reproduction and MLflow tracking are not independently runtime-verified. The data is generated synthetically by this project's code; no external customer dataset is distributed.

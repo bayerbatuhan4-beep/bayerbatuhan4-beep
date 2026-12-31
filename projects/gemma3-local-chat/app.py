@@ -1,3 +1,4 @@
+import os
 import gradio as gr
 from engine import generate
 from settings import MODEL
@@ -25,4 +26,4 @@ with gr.Blocks(title="Gemma 3 | Local AI Demo") as demo:
     gr.Examples([["What is a neural network?", 0.0], ["Explain supervised learning in Turkish.", 0.2]], inputs=[prompt, temp])
 
 if __name__ == "__main__":
-    demo.queue(default_concurrency_limit=1, max_size=10).launch(server_name="0.0.0.0", server_port=7860)
+    demo.queue(default_concurrency_limit=1, max_size=10).launch(server_name=os.environ.get("GRADIO_SERVER_NAME", "127.0.0.1"), server_port=7860, share=False)
